@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Dynamic QR Code</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 text-gray-800">
+
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl p-6 md:p-10 flex flex-col gap-8">
+    <header class="text-center">
+      <h1 class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">Advanced Dynamic QR Prototype</h1>
+      <p class="text-gray-500">Generate a unique QR code for a digital transaction.</p>
+    </header>
+
+    <section class="flex flex-col md:flex-row gap-6">
+      <!-- Left Panel: QR Code Generator -->
+      <div class="flex-1 bg-gray-50 rounded-xl p-6 border border-gray-200">
+        <h2 class="text-xl font-semibold mb-4">Transaction Details</h2>
+        <div class="space-y-4">
+          <div>
+            <label for="recipient-id" class="block text-sm font-medium mb-1">Recipient ID</label>
+            <input type="text" id="recipient-id" class="w-full p-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" placeholder="e.g., user-abc-123">
+          </div>
+          <div>
+            <label for="amount" class="block text-sm font-medium mb-1">Amount ($)</label>
+            <input type="number" id="amount" class="w-full p-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" placeholder="e.g., 50.00">
+          </div>
+          <button id="generate-btn" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-blue-700 transition-all transform hover:scale-105">
+            Generate QR Code
+          </button>
+          <div id="message-area" class="text-center mt-4"></div>
+        </div>
+
+        <div id="qr-display" class="mt-8 flex flex-col items-center">
+          <div id="qr-code-container" class="border border-gray-300 rounded-xl p-2 bg-white">
+            <!-- QR code or loader will be rendered here -->
+          </div>
+          <button id="scan-btn" class="w-full mt-4 bg-gray-500 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-gray-600 transition-all transform hover:scale-105 hidden">
+            Simulate Scan
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Panel: Transaction History -->
+      <div class="flex-1 bg-gray-50 rounded-xl p-6 border border-gray-200">
+        <h2 class="text-xl font-semibold mb-4">Transaction History</h2>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-100">
+              <tr>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider rounded-tl-lg">ID</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider rounded-tr-lg">Status</th>
+              </tr>
+            </thead>
+            <tbody id="history-body" class="bg-white divide-y divide-gray-200">
+              <tr>
+                <td colspan="3" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">No transactions yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>>
+  </div>
+
+  <!-- QR Code Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+    </section
